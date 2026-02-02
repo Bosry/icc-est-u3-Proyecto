@@ -2,6 +2,7 @@ package controllers;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.Queue;
 import java.util.Stack;
 import java.util.TreeMap;
@@ -43,8 +44,31 @@ public class MaquinaController {
         return mapa; 
     }
     public Stack<Maquina> explotarGrupo(TreeMap<Integer, Queue<Maquina>> mapa){
-        Stack<Maquina> resultado =  new Stack<>();
+        Stack<Maquina> pila = new Stack<>();
 
-        return resultado;
+        int maxCantidad = -1;
+        int riesgoMayorGrupo = -1;
+        Queue<Maquina> grupoMayor = null;
+
+        for (Map.Entry<Integer, Queue<Maquina>> entry : mapa.entrySet()) {
+
+            int riesgo = entry.getKey();
+            Queue<Maquina> cola = entry.getValue();
+            int cantidad = cola.size();
+
+            if (cantidad > maxCantidad ||
+           (cantidad == maxCantidad && riesgo > riesgoMayorGrupo)) {
+
+            maxCantidad = cantidad;
+            riesgoMayorGrupo = riesgo;
+            grupoMayor = cola;
+        }
+
+        for (Maquina m : cola) {
+            pila.push(m);
+        }
+    }
+
+    return pila;
     }
 }

@@ -60,6 +60,6 @@ public class Maquina {
     
     @Override
     public String toString() {
-        return "Maquina [nombre=" + nombre + ", ip=" + ip + "]";
+        return "Maquina [nombre = " + nombre + ", ip = " + ip + "]";
     }
 }
